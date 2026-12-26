@@ -1,8 +1,29 @@
 # Changelog
 
+[Français](CHANGELOG.fr.md)
+
 All notable changes to `phil/bounce-parser` will be documented in this file.
 
 Updates should follow the [Keep a CHANGELOG](https://keepachangelog.com/) principles.
+
+## 0.2.0-alpha - 2026-12-26
+
+### Added
+
+- `Webhook\ProviderBounce` reads, in the payload of a provider's webhook, whether a bounced or dropped message says the
+  address is bad: `ProviderVerdict` tells a permanent failure from one that may pass, an automatic reply, a complaint
+  and an unsubscription. It knows the fifteen Mailer bridges of Symfony that report bounces.
+- `Webhook\ProviderBounce::wasSuppressed()` says that the provider kept the message because the address had bounced
+  before and is on its own suppression list.
+
+### Security
+
+- The header lines of a message, the lines and parts of a multipart and the groups of a delivery status are read one
+  at a time, up to their limits: they were all put in an array first, and a message of 1 MB took 50 MB of memory.
+
+### Changed
+
+- The development requirements name `phil/bench`, which runs the benchmarks.
 
 ## 0.1.0-alpha - 2026-11-11
 

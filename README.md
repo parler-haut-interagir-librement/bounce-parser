@@ -1,5 +1,7 @@
 # phil/bounce-parser
 
+[![OpenSSF Scorecard](https://api.scorecard.dev/projects/github.com/parler-haut-interagir-librement/bounce-parser/badge)](https://scorecard.dev/viewer/?uri=github.com/parler-haut-interagir-librement/bounce-parser)
+
 **Know what every message on your bounce mailbox says, and what to do about the address it names.**
 
 phil/bounce-parser reads a message received on a bounce mailbox and says what it is: a delivery status notification
@@ -47,6 +49,7 @@ The design: `Mime\MimeParser` reads the message into `Mime\Part`s; `BounceParser
 | [Parsing](doc/parsing.md) | What the parser recognises, in which order, and the report it returns. |
 | [Kinds and actions](doc/kinds-and-actions.md) | How a bounce becomes hard or soft, and the action of each kind. |
 | [Status codes](doc/status-codes.md) | `StatusCode`, its class, subject and detail, and the failures about the message. |
+| [Webhooks](doc/webhooks.md) | What the webhook of each mail provider says of a failure. |
 | [Feedback reports](doc/feedback-reports.md) | Abuse reports, their fields, and the authenticators. |
 | [Finding the message](doc/finding-the-message.md) | `OriginalMessage`, `Feedback-ID`, the application's own field, and VERP. |
 | [Rules](doc/rules.md) | Declaring rules, their fields and scopes, ordering them, and their actions. |
