@@ -1,4 +1,4 @@
-<!-- phil-dev source-sha256=598ef822dc62b29f19f1076053370a68ff29db655b8a3a9b3c00ae268e7c9b74 -->
+<!-- phil-dev source-sha256=8e67e7baf19469829e8ae9b6824207ec484c2416726b90b53fad9e0f9ce87ea7 -->
 # Journal des modifications
 
 [English](CHANGELOG.md)
@@ -6,6 +6,17 @@
 Tous les changements notables de `phil/bounce-parser` sont consignés dans ce fichier.
 
 Les mises à jour suivent les principes de [Keep a CHANGELOG](https://keepachangelog.com/).
+
+## 0.2.1-alpha - 2027-01-01
+
+### Corrigé
+
+- `Webhook\ProviderBounce` lit les événements que les ponts Mailer de Symfony 8.2.3 laissent maintenant passer :
+  `soft_bounce` de Sweego et `activity.deferred` de MailerSend peuvent passer, alors qu'une bonne adresse était dite
+  mauvaise, et `wasSuppressed()` connaît `activity.suppressed` de MailerSend.
+- `Webhook\ProviderBounce` lit pourquoi MailerSend n'a pas envoyé, sa `suppression_reason` : un destinataire désabonné est
+  `Unsubscribe` et un plaignant `Complaint`, alors que l'adresse était dite mauvaise. Une raison qu'il ne connaît pas
+  reste définitive.
 
 ## 0.2.0-alpha - 2026-12-26
 

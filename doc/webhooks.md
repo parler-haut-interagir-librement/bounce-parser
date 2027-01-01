@@ -30,7 +30,7 @@ A permanent failure may also be one of the past: some providers keep their own l
 longer write to them. `ProviderBounce::wasSuppressed($event->getPayload())` is then true: the message never left, so
 the address is to be removed from the list of the provider, not only from yours, before it is written to again.
 Postmark (`ManuallyDeactivated`), Mailgun (605), SendGrid (`Bounced Address`), Mailjet (`preblocked`, `blacklisted`),
-Mailtrap, Azure, Resend, AhaSend and Scaleway (`email_blocklisted`) say so; for the others it is false.
+Mailtrap, Azure, Resend, MailerSend, AhaSend and Scaleway (`email_blocklisted`) say so; for the others it is false.
 
 ## What each provider says
 
@@ -43,13 +43,13 @@ Mailtrap, Azure, Resend, AhaSend and Scaleway (`email_blocklisted`) say so; for 
 | Mailjet | `hard_bounce` false; `content`, `spam`, `policy issue`, `system`; `quota exceeded`, `greylisted`, `relay/access denied`, `duplicate in campaign` | the other errors with `hard_bounce` true; `preblocked`, `blacklisted` | `spam reporter`: complaint |
 | Resend | `Transient`; a full mailbox, a message too large, refused content; `email.failed` for the quota, the key or the domain of the account | `Permanent`, `Undetermined`, `email.suppressed`, another `email.failed` | |
 | Mailchimp | `soft_bounce` | `hard_bounce`, `reject` | |
-| MailerSend | `activity.soft_bounced` | `activity.hard_bounced` | |
+| MailerSend | `activity.soft_bounced`, `activity.deferred` | `activity.hard_bounced`; `activity.suppressed` for a bounced, blocked or held address, or a reason not known | `activity.suppressed` for an unsubscribed recipient: unsubscribed; for a complaining one: complaint |
 | AhaSend | | `message.bounced`, `message.failed`, `message.suppressed` | |
 | Azure | `Quarantined`, `FilteredSpam` | `Bounced`, `Suppressed`, `Failed` | |
 | Mailomat | `not_accepted` when the account has no email left | `failure_perm`, another `not_accepted` | |
 | Mailtrap | `soft bounce`, `suspension` (the account reached its limit); category `spam` or `greylisting` | `bounce`, `reject` | `reject` for an unsubscription: unsubscribed; for spam: complaint |
 | Scaleway | | `email_mailbox_not_found`, `email_dropped`, `email_blocklisted` | |
-| Sweego | `soft-bounce` | `hard_bounce` | |
+| Sweego | `soft-bounce`, `soft_bounce` | `hard_bounce` | |
 | TurboSMTP | | `bounced`, `dropped` | `dropped` for an unsubscribed recipient: unsubscribed; for a complaining one: complaint |
 
 A permanent failure is read again: when its status code is one of a passing failure, `4.x.x`, or is

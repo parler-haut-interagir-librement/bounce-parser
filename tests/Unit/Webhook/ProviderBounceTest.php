@@ -55,6 +55,9 @@ final class ProviderBounceTest extends TestCase
             'Resend' => [[], ['type' => 'email.suppressed'], ['type' => 'email.failed']],
             'Resend, as a bounce' => [['type' => 'email.bounced'], ['data' => ['bounce' => ['subType' => 'Suppressed']]], ['data' => ['bounce' => ['subType' => 'General']]]],
             'AhaSend' => [[], ['type' => 'message.suppressed'], ['type' => 'message.bounced']],
+            'MailerSend' => [['type' => 'activity.suppressed'], ['data' => ['meta' => ['suppression_reason' => 'hard_bounced']]], ['type' => 'activity.hard_bounced']],
+            'MailerSend, unsubscribed' => [['type' => 'activity.suppressed'], [], ['data' => ['meta' => ['suppression_reason' => 'unsubscribed']]]],
+            'MailerSend, after a complaint' => [['type' => 'activity.suppressed'], ['data' => ['meta' => ['suppression_reason' => 'a reason of tomorrow']]], ['data' => ['meta' => ['suppression_reason' => 'spam_complained']]]],
             'Scaleway' => [[], ['type' => 'email_blocklisted'], ['type' => 'email_mailbox_not_found']],
             'an unknown provider' => [[], ['type' => 'email.suppressed', 'other' => true], ['suppressed' => true]],
         ] as $provider => [$common, $kept, $sent]) {
@@ -202,6 +205,15 @@ final class ProviderBounceTest extends TestCase
 
         yield 'MailerSend' => [['type' => 'activity.hard_bounced'], [
             ['passing', ['type' => 'activity.soft_bounced']],
+            ['passing', ['type' => 'activity.deferred']],
+            ['permanent', ['type' => 'activity.suppressed']],
+            ['permanent', ['type' => 'activity.suppressed', 'data' => ['meta' => ['suppression_reason' => 'hard_bounced']]]],
+            ['permanent', ['type' => 'activity.suppressed', 'data' => ['meta' => ['suppression_reason' => 'blocklisted']]]],
+            ['permanent', ['type' => 'activity.suppressed', 'data' => ['meta' => ['suppression_reason' => 'on_hold']]]],
+            ['permanent', ['type' => 'activity.suppressed', 'data' => ['meta' => ['suppression_reason' => 'a reason of tomorrow']]]],
+            ['unsubscribe', ['type' => 'activity.suppressed', 'data' => ['meta' => ['suppression_reason' => 'unsubscribed']]]],
+            ['complaint', ['type' => 'activity.suppressed', 'data' => ['meta' => ['suppression_reason' => 'spam_complained']]]],
+            ['permanent', ['data' => ['meta' => ['suppression_reason' => 'unsubscribed']]]],
             ['permanent', ['data' => ['morph' => ['reason' => '550 5.1.1 unknown'], 'meta' => ['bounce_code' => 550]]]],
             ['passing', ['data' => ['morph' => ['reason' => '550 5.7.1 refused']]]],
             ['passing', ['data' => ['meta' => ['bounce_reason' => '550 5.7.1 refused']]]],
@@ -259,6 +271,7 @@ final class ProviderBounceTest extends TestCase
 
         yield 'Sweego' => [[], [
             ['passing', ['event_type' => 'soft-bounce', 'response_code' => 550]],
+            ['passing', ['event_type' => 'soft_bounce', 'response_code' => 550]],
             ['permanent', ['event_type' => 'hard_bounce', 'response_code' => 550]],
             ['passing', ['event_type' => 'hard_bounce', 'response_code' => 452]],
         ]];
